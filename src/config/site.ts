@@ -38,6 +38,15 @@ export const site = {
     },
   },
 
+  /**
+   * Search engine ownership codes. Paste only the code from the HTML tag method
+   * (the value inside content="..."), then redeploy. Leave empty when not used.
+   */
+  verification: {
+    google: "",
+    bing: "",
+  },
+
   /** Website developer credit, shown in the footer of inner pages */
   developer: {
     name: "olexweb.com",

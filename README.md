@@ -15,7 +15,7 @@ npm run lint     # type check
 
 | What | Where |
 | --- | --- |
-| Phone numbers, WhatsApp, email, address, navigation, domain | `src/config/site.ts` |
+| Phone numbers, WhatsApp, email, address, navigation, domain, Search Console and Bing codes | `src/config/site.ts` |
 | Residences (homepage, Residences page, one page each) | `src/config/residences.ts` + photos in `public/media/residences/` |
 | Questions and answers (About page, search and answer engines) | `src/config/faq.ts` |
 | Colours, fonts, spacing, all styling | `src/app/globals.css` |

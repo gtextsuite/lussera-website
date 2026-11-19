@@ -24,6 +24,10 @@ const montserrat = localFont({
 });
 
 export const metadata: Metadata = {
+  verification: {
+    ...(site.verification.google ? { google: site.verification.google } : {}),
+    ...(site.verification.bing ? { other: { "msvalidate.01": site.verification.bing } } : {}),
+  },
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} | A New Era of Luxury Living in Dubai`,

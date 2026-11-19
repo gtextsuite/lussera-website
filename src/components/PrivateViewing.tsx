@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { MailIcon, PhoneIcon, WhatsAppIcon } from "./icons";
@@ -42,7 +43,9 @@ export default function PrivateViewing() {
       className="section viewing"
       aria-labelledby="viewing-title"
     >
-      <div className="viewing__bg" aria-hidden="true" />
+      <div className="viewing__bg" aria-hidden="true">
+        <Image src="/media/night.webp" alt="" fill sizes="100vw" quality={70} loading="lazy" />
+      </div>
       <div className="viewing__glow" aria-hidden="true" />
       <div className="container viewing__inner">
         <p className="eyebrow" data-reveal>

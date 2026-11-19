@@ -168,35 +168,34 @@ html.lenis body {
 
 /* Hero entrance runs on CSS alone, so it starts with the first paint and never waits for scripts */
 .js-motion .hero__media {
-  animation: hero-zoom 3.2s cubic-bezier(0.33, 1, 0.68, 1) 0s both;
+  animation:
+    hero-zoom 3.2s cubic-bezier(0.33, 1, 0.68, 1) 0s both,
+    hero-fade 1.1s ease-out 0s both;
 }
 
 .js-motion .hero__eyebrow {
-  animation: hero-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.15s) both;
+  animation: hero-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
 }
 
+/* Whole lines glide up and fade in: nothing is masked, so no word is ever shown cut */
 .js-motion .hero__line > span {
-  animation: hero-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s) both;
+  animation: hero-fade-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
 }
 
 .js-motion .hero__line:nth-child(2) > span {
-  animation-delay: calc(0.2s);
-}
-
-.js-motion .hero__line:nth-child(3) > span {
-  animation-delay: calc(0.3s);
+  animation-delay: 0.4s;
 }
 
 .js-motion .hero__sub {
-  animation: hero-fade-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) calc(0.45s) both;
+  animation: hero-fade-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
 }
 
 .js-motion .hero__actions > * {
-  animation: hero-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.6s) both;
+  animation: hero-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
 }
 
 .js-motion .hero__actions > * + * {
-  animation-delay: calc(0.68s);
+  animation-delay: 0.85s;
 }
 
 
@@ -206,15 +205,6 @@ html.lenis body {
   }
   to {
     transform: scale(1);
-  }
-}
-
-@keyframes hero-rise {
-  from {
-    transform: translate3d(0, 110%, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -666,10 +656,21 @@ main [id]:not(section) {
 .hero {
   position: relative;
   height: 100vh;
-  height: 100svh;
+  height: var(--screen-h, 100svh);
   min-height: 520px;
   overflow: hidden;
   background: var(--deep);
+}
+
+/* With motion, the hero holds still (sticky) while the visitor scrolls through its track,
+   and the film is framed down into a window. Without motion, it is an ordinary section. */
+.js-motion .hero-track {
+  height: calc(max(520px, var(--screen-h, 100svh)) + var(--screen-h, 100vh) * 0.9);
+}
+
+.js-motion .hero {
+  position: sticky;
+  top: 0;
 }
 
 .hero__surround {
@@ -688,9 +689,11 @@ main [id]:not(section) {
   will-change: clip-path;
 }
 
+/* The film's opening frame is painted behind the film, so the hero is never an empty block */
 .hero__media {
   position: absolute;
   inset: 0;
+  background: var(--deep) url("/media/film-poster.webp") center / cover no-repeat;
 }
 
 .hero__scale {
@@ -708,8 +711,15 @@ main [id]:not(section) {
   max-width: none;
 }
 
+/* The film fades in over the opening still once it is actually playing: never a blank or a jump */
 .hero__video {
   will-change: transform;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.hero__video.is-playing {
+  opacity: 1;
 }
 
 .hero__shade {
@@ -747,7 +757,6 @@ main [id]:not(section) {
 
 .hero__line {
   display: block;
-  overflow: hidden;
   padding-bottom: 0.06em;
 }
 
@@ -1531,10 +1540,13 @@ main [id]:not(section) {
 .viewing__bg {
   position: absolute;
   inset: -12% 0;
-  background: url("/media/night.webp") center / cover no-repeat;
   opacity: 0.55;
   pointer-events: none;
   will-change: transform;
+}
+
+.viewing__bg img {
+  object-fit: cover;
 }
 
 .viewing__glow {
