@@ -46,7 +46,8 @@ export default function WhyDubai() {
         gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
           const target = Number(el.dataset.count);
           const decimals = Number(el.dataset.decimals || 0);
-          if (target === 0) return;
+          // Whole numbers count up; exact figures (the dirham peg) are shown as they are
+          if (target === 0 || decimals > 0) return;
           const state = { v: 0 };
           el.textContent = (0).toFixed(decimals);
           gsap.to(state, {

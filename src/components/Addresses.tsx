@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { gsap, pinType, prefersReducedMotion, queueSetup } from "@/lib/motion";
+import { gsap, prefersReducedMotion, queueSetup, ScrollTrigger } from "@/lib/motion";
 
 const areas = [
   {
@@ -49,18 +49,22 @@ export default function Addresses() {
             const gutter = parseFloat(getComputedStyle(track).paddingLeft) || 0;
             return Math.max(0, last.offsetLeft + last.offsetWidth + gutter - document.documentElement.clientWidth);
           };
+          // The section holds with CSS (sticky) inside its wrapper, which is given exactly the
+          // scroll room the sideways travel needs: the browser keeps it still on every device
+          const wrap = section.parentElement;
+          const size = () => {
+            if (wrap) wrap.style.height = `${section.offsetHeight + distance()}px`;
+          };
+          size();
+          ScrollTrigger.addEventListener("refreshInit", size);
           const move = gsap.to(track, {
             x: () => -distance(),
             ease: "none",
             scrollTrigger: {
-              trigger: section,
+              trigger: wrap ?? section,
               start: "top top",
-              end: () => `+=${distance()}`,
-              pin: true,
-              // With smooth scrolling active, hold the scene with a transform: steadier and no layout shift
-              pinType: pinType(),
+              end: "bottom bottom",
               scrub: 0.8,
-              anticipatePin: 1,
               invalidateOnRefresh: true,
             },
           });
@@ -83,6 +87,10 @@ export default function Addresses() {
               },
             );
           });
+          return () => {
+            ScrollTrigger.removeEventListener("refreshInit", size);
+            if (wrap) wrap.style.height = "";
+          };
         });
       }, section);
     });
@@ -96,7 +104,7 @@ export default function Addresses() {
 
   return (
     // React owns this wrapper; the pinned section inside may be moved by the scroll engine
-    <div className="pin-wrap">
+    <div className="addresses-track">
       <section ref={ref} id="addresses" className="addresses" data-anchor-offset="0" aria-labelledby="addresses-title">
         <div className="container addresses__head">
           <div>

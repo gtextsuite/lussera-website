@@ -49,6 +49,10 @@ export function scrollToTarget(target: HTMLElement, immediate = false) {
  * How pinned scenes are held in place. With smooth scrolling the scene is held with a
  * transform (rock steady, no layout shift); with native scrolling (phones) it is fixed.
  */
+/**
+ * How pinned scenes are held: by transform while smooth scrolling runs (mouse and trackpad),
+ * otherwise natively by the browser (phones and tablets), which never shakes on touch.
+ */
 export function pinType(): "transform" | "fixed" {
   return getLenis() ? "transform" : "fixed";
 }

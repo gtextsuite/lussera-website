@@ -6,14 +6,18 @@ import { useEffect, useRef } from "react";
 import { WhatsAppIcon } from "./icons";
 import { featuredResidences, priceNote } from "@/config/residences";
 import { site } from "@/config/site";
-import { gsap, pinType, prefersReducedMotion, queueSetup } from "@/lib/motion";
+import { gsap, prefersReducedMotion, queueSetup } from "@/lib/motion";
 
 const enquire = (name: string) =>
   `https://wa.me/${site.contact.whatsapp.number}?text=${encodeURIComponent(
     `Hello Lussera Properties, I would like details of ${name}.`,
   )}`;
 
-/** Featured residences: each takes the full stage, and the next one glides over it. */
+/**
+ * Featured residences: each takes the full stage, and the next one glides over it.
+ * The cards hold with CSS (position: sticky), so the browser keeps them perfectly still on
+ * every device; script only darkens the card underneath and eases each one in.
+ */
 export default function Featured() {
   const ref = useRef<HTMLElement>(null);
   const list = featuredResidences;
@@ -66,9 +70,6 @@ export default function Featured() {
           trigger: panel,
           start: "top top",
           end: "bottom top",
-          pin: true,
-          pinSpacing: false,
-          pinType: pinType(),
           scrub: true,
           invalidateOnRefresh: true,
         },

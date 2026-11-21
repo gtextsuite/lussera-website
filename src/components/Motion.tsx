@@ -65,7 +65,7 @@ export default function Motion() {
         lenis.resize();
         lenis.scrollTo(y, { immediate: true, force: true });
       } else {
-        window.scrollTo(0, y);
+        window.scrollTo({ top: y, left: 0, behavior: "instant" });
       }
     };
     if (fromHistory.current) {
@@ -99,7 +99,11 @@ export default function Motion() {
     let lenis: Lenis | null = null;
     let tick: ((time: number) => void) | null = null;
 
-    if (!reduced) {
+    // Smooth scrolling is for mouse and trackpad only. Phones and tablets keep the browser's own
+    // touch scrolling, which is smoother there and keeps pinned scenes perfectly still.
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+
+    if (!reduced && !touch) {
       lenis = new Lenis({
         lerp: 0.085,
         wheelMultiplier: 0.9,

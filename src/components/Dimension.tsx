@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { featuredResidences } from "@/config/residences";
-import { gsap, pinType, prefersReducedMotion, queueSetup } from "@/lib/motion";
+import { gsap, prefersReducedMotion, queueSetup } from "@/lib/motion";
 
 const steps = [
   {
@@ -55,7 +55,7 @@ export default function Dimension() {
         // Pictures swipe in from alternating sides while the section rises into view,
         // so the screen is already full of pictures when it settles
         const enter = gsap.timeline({
-          scrollTrigger: { trigger: ".dimension__stage", start: "top 95%", end: "top top", scrub: 0.6 },
+          scrollTrigger: { trigger: section, start: "top 95%", end: "top top", scrub: 0.6 },
         });
         tiles.forEach((tile, i) => {
           const fromLeft = Number(tile.dataset.side) < 0;
@@ -69,13 +69,11 @@ export default function Dimension() {
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: ".dimension__stage",
+            // The stage holds with CSS (sticky) through the section's scroll room (see .dimension)
+            trigger: section,
             start: "top top",
-            end: "+=170%",
-            pin: true,
-            pinType: pinType(),
+            end: "bottom bottom",
             scrub: 0.8,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });

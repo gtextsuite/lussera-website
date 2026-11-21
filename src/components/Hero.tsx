@@ -86,7 +86,7 @@ export default function Hero() {
                 invalidateOnRefresh: true,
               },
             })
-            .to(".hero__content", { yPercent: -10, opacity: 0, ease: "power1.in", duration: 0.55 }, 0)
+            .to(".hero__content", { yPercent: -8, opacity: 0, ease: "power2.in", duration: 0.32 }, 0)
             .fromTo(
               ".hero__frame",
               { clipPath: "inset(0% 0% 0% 0% round 0px)" },

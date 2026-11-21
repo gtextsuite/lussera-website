@@ -856,9 +856,26 @@ main [id]:not(section) {
 .dimension__stage {
   position: relative;
   height: 100vh;
-  height: 100lvh;
+  height: var(--screen-h, 100lvh);
   min-height: 520px;
   overflow: hidden;
+}
+
+/* With motion, the stage holds still (sticky) through the section's scroll room */
+.js-motion .dimension {
+  height: calc(max(520px, var(--screen-h, 100vh)) + var(--screen-h, 100vh) * 1.7);
+}
+
+.js-motion .dimension__stage {
+  position: sticky;
+  top: 0;
+}
+
+/* With motion, the addresses section holds still (sticky) while the cards travel sideways;
+   its wrapper's height (the scroll room) is set by the script to match the travel */
+.js-motion .addresses-track > .addresses {
+  position: sticky;
+  top: 0;
 }
 
 .wall {
@@ -1246,6 +1263,11 @@ main [id]:not(section) {
 
 .featured__list {
   position: relative;
+}
+
+.js-motion .residence {
+  position: sticky;
+  top: 0;
 }
 
 .residence {
