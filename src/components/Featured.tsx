@@ -104,7 +104,7 @@ export default function Featured() {
         {list.map((r, i) => (
           <article key={r.slug} className="residence" style={{ zIndex: i + 1 }} aria-labelledby={`res-${r.slug}`}>
             <div className="residence__media">
-              <Image src={r.images[0].src} alt={r.images[0].alt} fill sizes="100vw" quality={80} />
+              <Image src={r.images[0].src} alt={r.images[0].alt} fill sizes="(max-width: 767px) 80vw, 100vw" />
             </div>
             <div className="residence__veil" aria-hidden="true" />
             <div className="container residence__body">

@@ -22,3 +22,6 @@ next-env.d.ts
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Prepared photo sizes (made automatically before every build)
+public/media/**/*@*.webp

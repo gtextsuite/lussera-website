@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = residences.find((x) => x.slug === slug);
   if (!r) return {};
   return pageMeta({
-    title: `${r.name}, ${r.area}`,
+    title: `${r.name} in ${r.area}`,
     description: `${r.name}: ${r.homes.toLowerCase()} in ${r.area}, Dubai. ${r.summary} Enquire with Lussera Properties.`,
     path: `/residences/${r.slug}`,
     image: { src: `/media/share/${r.slug}.jpg`, alt: r.images[0]?.alt ?? r.name },

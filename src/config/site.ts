@@ -8,7 +8,7 @@ export const site = {
   shortName: "Lussera",
   tagline: "A new era of luxury living",
   description:
-    "Lussera Properties: a new era of luxury living in Dubai. Handpicked residences across the city's finest addresses, seen from every angle.",
+    "Lussera Properties: Dubai real estate brokerage for luxury apartments, villas and off-plan homes in Downtown, Business Bay, Marina and JVC. Book a private viewing.",
 
   /** Main domain, without a trailing slash. Used for canonical links, sitemap and share previews. */
   url: "https://lusseraproperties.com",
@@ -46,6 +46,13 @@ export const site = {
     google: "",
     bing: "",
   },
+
+  /**
+   * The company's official profiles (Instagram, LinkedIn, Google Business Profile, Property Finder,
+   * Bayut...). Add each full address here once it exists: search engines use these to recognise
+   * the brand. Leave empty until then.
+   */
+  profiles: [] as string[],
 
   /** Website developer credit, shown in the footer of inner pages */
   developer: {

@@ -11,7 +11,7 @@ import PageHero from "@/components/PageHero";
 import { residences } from "@/config/residences";
 
 export const metadata: Metadata = pageMeta({
-  title: "Dubai's Addresses",
+  title: "Best Areas to Buy Property in Dubai",
   description:
     "Downtown Dubai, Dubai Marina, Palm Jumeirah, Business Bay, Jumeirah Lake Towers, Jumeirah Village Circle and Academic City: the communities where Lussera Properties clients live and invest.",
   path: "/addresses",

@@ -11,7 +11,7 @@ import { priceNote, residences } from "@/config/residences";
 import { site, whatsappHref } from "@/config/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Residences in Dubai",
+  title: "Luxury Apartments & Villas for Sale in Dubai",
   description:
     "Handpicked residences across Dubai: villas, townhouses and apartments in Business Bay, Downtown Dubai, Jumeirah Lake Towers, Jumeirah Village Circle and Academic City.",
   path: "/residences",

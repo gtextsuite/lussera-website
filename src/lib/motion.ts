@@ -41,7 +41,7 @@ export function scrollToTarget(target: HTMLElement, immediate = false) {
     lenis.resize(); // make sure the scroll limit reflects the current page height
     lenis.scrollTo(Math.max(0, top), { immediate, duration: immediate ? 0 : 1.4, force: true });
   } else {
-    window.scrollTo({ top: Math.max(0, top), behavior: immediate || prefersReducedMotion() ? "auto" : "smooth" });
+    window.scrollTo({ top: Math.max(0, top), behavior: immediate || prefersReducedMotion() ? "instant" : "smooth" });
   }
 }
 

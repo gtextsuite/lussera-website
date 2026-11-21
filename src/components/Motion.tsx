@@ -55,6 +55,25 @@ export default function Motion() {
     };
   }, []);
 
+  // Once a page has loaded, fetch the rest of its photos quietly in the background,
+  // so every photo is already there by the time the visitor scrolls to it
+  useEffect(() => {
+    let timer = 0;
+    const warm = () => {
+      timer = window.setTimeout(() => {
+        document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => {
+          img.loading = "eager";
+        });
+      }, 0);
+    };
+    if (document.readyState === "complete") warm();
+    else window.addEventListener("load", warm, { once: true });
+    return () => {
+      window.removeEventListener("load", warm);
+      window.clearTimeout(timer);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     const previous = lastPath.current;
     lastPath.current = pathname;
@@ -191,7 +210,7 @@ export default function Motion() {
         if (lenis) {
           lenis.resize();
           lenis.scrollTo(saved, { immediate: true, force: true });
-        } else window.scrollTo(0, saved);
+        } else window.scrollTo({ top: saved, left: 0, behavior: "instant" });
       } else if (hashTarget) {
         scrollToTarget(hashTarget, true);
       }

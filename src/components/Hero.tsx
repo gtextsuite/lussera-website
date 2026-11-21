@@ -10,7 +10,7 @@ import { gsap, prefersReducedMotion, queueSetup } from "@/lib/motion";
  * before any script has loaded. It loops seamlessly: the last moment dissolves into the first.
  * Visitors who have "reduce motion" switched on see the still frame instead.
  */
-const film = `<video class="hero__video" muted loop playsinline preload="none" poster="/media/film-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture><source data-src="/media/film-mobile.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)"><source data-src="/media/film-desktop.mp4" type="video/mp4"></video><script>(function(){try{var v=document.currentScript.previousElementSibling;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;v.addEventListener('playing',function(){v.classList.add('is-playing')},{once:true});var start=function(){if(v.getAttribute('data-started'))return;v.setAttribute('data-started','1');var s=v.querySelectorAll('source[data-src]');for(var i=0;i<s.length;i++)s[i].src=s[i].getAttribute('data-src');v.preload='auto';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){})};if(document.readyState==='complete')start();else{addEventListener('load',start,{once:true});setTimeout(start,2500)}}catch(e){}})()</script>`;
+const film = `<video class="hero__video" muted loop playsinline preload="none" poster="/media/film-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture><source data-src="/media/film-mobile.mp4" type="video/mp4" media="(max-width: 767px) and (orientation: portrait)"><source data-src="/media/film-desktop.mp4" type="video/mp4"></video><script>(function(){try{var v=document.currentScript.previousElementSibling;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;v.addEventListener('playing',function(){v.classList.add('is-playing')},{once:true});var start=function(){if(v.getAttribute('data-started'))return;v.setAttribute('data-started','1');var s=v.querySelectorAll('source[data-src]');for(var i=0;i<s.length;i++)s[i].src=s[i].getAttribute('data-src');v.preload='auto';v.load();var p=v.play();if(p&&p.catch)p.catch(function(){})};var after=function(){var t0=Date.now();(function chk(){var im=document.images,ok=true;for(var i=0;i<im.length;i++){if(!im[i].complete){ok=false;break}}if(ok||Date.now()-t0>2500)start();else setTimeout(chk,150)})()};if(document.readyState==='complete')after();else addEventListener('load',after,{once:true})}catch(e){}})()</script>`;
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -34,8 +34,19 @@ export default function Hero() {
       video.load();
       video.play().catch(() => undefined);
     };
-    if (document.readyState === "complete") begin();
-    else window.addEventListener("load", begin, { once: true });
+    // Photos first, then the film (the opening still covers the hero meanwhile)
+    let waitTimer = 0;
+    const afterPhotos = () => {
+      const t0 = Date.now();
+      const check = () => {
+        const ready = Array.from(document.images).every((img) => img.complete);
+        if (ready || Date.now() - t0 > 2500) begin();
+        else waitTimer = window.setTimeout(check, 150);
+      };
+      check();
+    };
+    if (document.readyState === "complete") afterPhotos();
+    else window.addEventListener("load", afterPhotos, { once: true });
     if (prefersReducedMotion()) {
       video.pause();
       return;
@@ -47,7 +58,7 @@ export default function Hero() {
       section && "IntersectionObserver" in window
         ? new IntersectionObserver(
             ([entry]) => {
-              // The film starts loading once the page has loaded (see the script in the film markup)
+              // The film starts loading once the page and its photos have loaded (see the film markup)
               if (entry.isIntersecting) {
                 if (video.currentSrc) video.play().catch(() => undefined);
               }
@@ -58,7 +69,8 @@ export default function Hero() {
         : null;
     if (section) io?.observe(section);
     return () => {
-      window.removeEventListener("load", begin);
+      window.removeEventListener("load", afterPhotos);
+      window.clearTimeout(waitTimer);
       io?.disconnect();
     };
   }, []);
@@ -121,7 +133,7 @@ export default function Hero() {
         </div>
 
         <div className="container hero__content">
-          <p className="eyebrow hero__eyebrow">Lussera Properties</p>
+          <p className="eyebrow hero__eyebrow">Lussera Properties &middot; Dubai real estate</p>
           <h1 id="hero-title" className="display hero__title">
             <span className="hero__line">
               <span>A new era</span>
@@ -131,7 +143,8 @@ export default function Hero() {
             </span>
           </h1>
           <p className="hero__sub">
-            Handpicked residences across Dubai&rsquo;s finest addresses, seen from every angle.
+            Luxury apartments, villas and off-plan homes across Dubai&rsquo;s finest addresses, handpicked and
+            seen from every angle.
           </p>
           <div className="hero__actions">
             <a className="btn btn--solid" href="#private-viewing">

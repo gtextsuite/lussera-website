@@ -41,8 +41,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // Photos are prepared in four widths before each build (scripts/image-sizes.mjs) and served
+  // ready-made, so none is ever resized on request (which made first views slow)
   images: {
-    formats: ["image/avif", "image/webp"],
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 960, 1280, 1920],
+    imageSizes: [320],
   },
   async headers() {
     return [
