@@ -224,3 +224,170 @@
   height: 1px;
   overflow: hidden;
 }
+
+/* Two-step form: step heading, answer chips, consent, back button, registration ID */
+.stepHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stepCount {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.choice {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.choice legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-1);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(3, 6, 16, 0.55);
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--white);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .chip:hover span {
+    border-color: var(--gold-2);
+  }
+}
+
+.chip input:checked + span {
+  background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 60%, var(--gold-3));
+  border-color: transparent;
+  color: var(--navy);
+  font-weight: 500;
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.choice[aria-invalid="true"] .chip span {
+  border-color: rgba(240, 143, 122, 0.6);
+}
+
+.consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.consent input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--gold-2);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.actions .submit {
+  margin-top: 0;
+}
+
+.back {
+  min-height: 54px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--white);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .back:hover {
+    border-color: var(--gold-2);
+  }
+}
+
+.back:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.regId {
+  margin-top: 4px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px dashed var(--line);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.regId strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-oswald), "Arial Narrow", sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  color: var(--gold-1);
+}
+
+/* The step heading takes focus when the step changes; no outline box needed for that */
+.heading:focus {
+  outline: none;
+}
