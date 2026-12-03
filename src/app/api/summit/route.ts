@@ -45,7 +45,13 @@ export async function POST(request: Request) {
   const email = clean(body.email, 160);
   const business = clean(body.business, 160);
 
-  if (name.length < 2 || phone.replace(/\D/g, "").length < 7 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  // Every field is required, the business name included
+  if (
+    name.length < 2 ||
+    phone.replace(/\D/g, "").length < 7 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    business.length < 2
+  ) {
     return Response.json({ ok: false }, { status: 400 });
   }
   if (body.consent !== true) return Response.json({ ok: false }, { status: 400 });

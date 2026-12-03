@@ -197,9 +197,24 @@
   }
 }
 
-.submit:disabled {
-  opacity: 0.6;
-  cursor: wait;
+.submit:disabled,
+.submit[aria-disabled="true"] {
+  opacity: 0.45;
+  filter: grayscale(0.5);
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .submit[aria-disabled="true"]:hover {
+    filter: grayscale(0.5);
+  }
+}
+
+.hint {
+  margin-top: -6px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--soft);
 }
 
 .submit:focus-visible {
@@ -225,7 +240,7 @@
   overflow: hidden;
 }
 
-/* Two-step form: step heading, answer chips, consent, back button, registration ID */
+/* Two-step form: step heading, progress bar, required marks, dropdowns, consent, locked button */
 .stepHead {
   display: flex;
   align-items: baseline;
@@ -242,77 +257,100 @@
   color: var(--soft);
 }
 
-.choice {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
+.progress {
   display: grid;
-  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: -4px;
 }
 
-.choice legend {
-  padding: 0;
-  margin-bottom: 10px;
-  font-size: 12px;
+.progress span {
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background-color 0.4s ease;
+}
+
+.progress .progressOn {
+  background: linear-gradient(90deg, var(--gold-1), var(--gold-2));
+}
+
+.note {
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.req {
+  color: #f6b3a4;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-1);
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
+/* Dropdowns, styled to match the text boxes */
+.select {
   position: relative;
-  cursor: pointer;
 }
 
-.chip input {
+.select::after {
+  content: "";
   position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
+  right: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--gold-1);
+  border-bottom: 2px solid var(--gold-1);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
 }
 
-.chip span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(3, 6, 16, 0.55);
-  font-size: 14px;
-  line-height: 1.3;
+.select select {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: 16px;
   color: var(--white);
-  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  background: rgba(3, 6, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 14px 46px 14px 16px;
+  width: 100%;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
 }
 
-@media (hover: hover) {
-  .chip:hover span {
-    border-color: var(--gold-2);
-  }
+.select select:invalid {
+  color: rgba(255, 255, 255, 0.45);
 }
 
-.chip input:checked + span {
-  background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 60%, var(--gold-3));
-  border-color: transparent;
-  color: var(--navy);
-  font-weight: 500;
+.select select option {
+  color: var(--white);
+  background: var(--navy-2);
 }
 
-.chip input:focus-visible + span {
-  outline: 2px solid var(--white);
-  outline-offset: 3px;
+.select select:focus {
+  outline: none;
+  border-color: var(--gold-2);
+  background: rgba(3, 6, 16, 0.8);
 }
 
-.choice[aria-invalid="true"] .chip span {
-  border-color: rgba(240, 143, 122, 0.6);
+.select select[aria-invalid="true"] {
+  border-color: #f08f7a;
+}
+
+.consentBox {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(3, 6, 16, 0.4);
+  transition: border-color 0.3s ease;
+}
+
+.consentBox:has(input:checked) {
+  border-color: var(--gold-2);
+}
+
+.consentMissing {
+  border-color: #f08f7a;
 }
 
 .consent {
@@ -390,4 +428,15 @@
 /* The step heading takes focus when the step changes; no outline box needed for that */
 .heading:focus {
   outline: none;
+}
+
+/* Phones: the main button goes full width on top, Back sits under it */
+@media (max-width: 479px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .actions .submit {
+    order: -1;
+  }
 }
