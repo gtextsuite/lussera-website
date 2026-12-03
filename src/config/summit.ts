@@ -20,8 +20,8 @@ export const summitQuestions = [
   {
     key: "revenue",
     label: "Roughly, your yearly revenue",
-    options: ["Under ₦10m", "₦10m to ₦50m", "₦50m to ₦250m", "Over ₦250m", "Prefer not to say"],
-    points: [0, 1, 2, 3, 0],
+    options: ["Under ₦10m", "₦10m to ₦50m", "₦50m to ₦250m", "Over ₦250m"],
+    points: [0, 1, 2, 3],
   },
   {
     key: "goal",
